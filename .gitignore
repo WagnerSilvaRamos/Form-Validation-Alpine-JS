@@ -1,0 +1,17 @@
+dist/
+build/
+
+.idea
+
+.DS_Store
+Thumbs.db
+
+node_modules/
+
+*.tmp
+.env
+
+.sass-cache
+.zip
+package-lock.json
+yarn.lock

@@ -1,0 +1,166 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple form validation with Alpine JS</title>
+    <meta name="description" content="Simple form validation with Alpine JS" >
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="index.js"></script>
+</head>
+<body>
+
+<main>
+
+    <div class="container">
+
+<hgroup>
+    <h1>Alpine JS Roles:</h1>
+<h2>We´re Hiring</h2>
+<h3>Alpine Js Developer</h3>
+</hgroup>
+
+
+<span>Description role:</span>
+<p>At least 2 years experience in Alpine Js, HTML 5, CSS 3 and Vanilla JS, its a plus knowledge in Saas CSS, UX and UI, translate FigmaUI,
+    and Photoshop Layouts in pixel perfect in projects relating to accessibility and usability.</p>
+<strong>Complete this form to this Role:</strong>
+
+<form x-data="signupForm" @submit.prevent="submitForm">
+
+        <!-- username -->
+    <div class="form-field">
+        <p class="hint" :class="{'warning': username.length > 10}">
+            <span x-text="15 - username.length"></span> characters remaining
+        </p>
+        <label>
+            <span>Username:</span>
+            <input
+                    x-model="username"
+                    type="text"
+                    maxlength="15">
+        </label>
+
+        <template x-if="errors.username">
+            <p class="error" x-text="errors.username"></p>
+        </template>
+    </div>
+
+    <div class="form-field">
+        <label for="email">
+            <span>E-mail:</span>
+    <input
+            type="email"
+            pattern="[^@s]+@[^@s]+.[^@s]+"
+            required
+            id="email"
+    />
+        </label>
+    </div>
+
+    <!-- password -->
+    <div class="form-field password">
+        <label>
+            <span>Password: (Access Plataform in future for new roles)</span>
+            <input :type="showPass ? 'text' : 'password'" x-model="password">
+        </label>
+
+        <button type="button" @click="showPass = !showPass">
+            <span x-text="showPass ? 'Hide' : 'Show'"></span>
+        </button>
+
+        <template x-if="errors.password">
+            <p class="error" x-text="errors.password"></p>
+        </template>
+    </div>
+
+    <!-- confirm password -->
+    <div class="form-field password">
+        <label>
+            <span>Confirm Password:</span>
+            <input :type="showPasswordConfirm ? 'text' : 'password'"  x-model="passwordConfirm">
+        </label>
+        <button type="button" @click="showPasswordConfirm = !showPasswordConfirm">
+            <span x-text="showPasswordConfirm ? 'Hide' : 'Show'"></span>
+        </button>
+        <template x-if="errors.passwordConfirm">
+            <p class="error" x-text="errors.passwordConfirm"></p>
+        </template>
+    </div>
+
+    <!-- level -->
+    <div class="form-field">
+        <label>Whats your Level:
+            <select x-model="level">
+                <option value="">Select Your Level</option>
+                <template x-for="level in levelChoice" :key="level">
+                    <option :value="level" x-text="level"></option>
+                </template>
+            </select>
+        </label>
+    </div>
+
+         <!-- salary -->
+        <div class="form-field">
+            <label>Salary:
+                <select x-model="salary">
+                    <option value="">Select a Salary</option>
+                    <template x-for="salary in salaryChoice" :key="salary">
+                        <option :value="salary" x-text="salary"></option>
+                    </template>
+                </select>
+            </label>
+
+        <template x-if="errors.salary">
+            <p class="error" x-text="errors.salary"></p>
+        </template>
+    </div>
+
+    <!-- short desc -->
+    <div class="form-field">
+        <p class="hint" :class="{'warning': bio.length > 90}">
+            <span x-text="100 - bio.length"></span> characters remaining
+        </p>
+
+        <label>
+            <span>Short description skills:</span>
+            <textarea maxlength="100" x-model="bio"></textarea>
+        </label>
+
+        <template x-if="errors.bio">
+            <p class="error" x-text="errors.bio"></p>
+        </template>
+    </div>
+
+    <!-- newsletter signup -->
+    <div class="form-field newsletter">
+        <label>
+            <input type="checkbox" x-model="newsletter">
+            <span>Sign up for the newsletter</span>
+        </label>
+    </div>
+
+    <!-- submit button -->
+    <button type="submit">Send Form</button>
+
+    <div x-show="success" class="overlay" x-cloak
+         x-transition.opacity.duration.500ms
+    >
+        <div class="modal" x-show="success"
+             x-transition:enter-start="off-screen"
+             x-transition:enter-end="on-screen"
+        >
+            <h2>Thank you for Apply!</h2>
+            <p> we will return feedback soon!</p>
+            <button type="button" @click="success = false">Close</button>
+        </div>
+    </div>
+
+</form>
+    </div>
+</main>
+
+
+</body>
+</html>
